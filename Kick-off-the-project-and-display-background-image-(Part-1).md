@@ -56,9 +56,33 @@ The conversion loop code does read the PC 24bit colour definitions (as they are 
 
 Wait, what? `jr $` is "jump to self", right? So the code will never escape this any more (until reset button is pressed). But when you run the resulting NEX file in the emulator or machine, the background image is displayed. Where is that "display image" part hidden?
 
-***
+At the beginning the machine was initialized to display Layer2 image from bank 9, 10 and 11, and that's what the machine is doing. We did also explicitly set up Layer2 palette in code. The remaining part of this mystery is related to the NEX file features. The NEXLOAD dot command loads from NEX file all banks which are specified in the file, into the correct bank of physical memory. The SpecBong.nex file contains the "Bank 2" with the code, and also banks 9 to 12, containing the pixel data and palette data. Because the pixel data are already in the correct format (8bit indices into layer2 palette), and placed in the correct banks, the HW is instantly displaying the background image, without any more code beyond the initial setup of NextRegs $12, $15, $69 and $70.
 
-# UNFINISHED, work in progress
+There are few more lines of code reserving stack-area in the address range $B800..$BFFF, filling it all with value $AA (for no particular reason except that the value is easy to spot in debugger in memory viewer, so you can easily check at runtime how much of stack area was used by code so far - overwriting the $AA values by actual values). Note the label `initialStackTop` points to the last two bytes of the area. That is because instructions using the stack like `call, ret, push, pop` make it grow downward, from initial address $BFFE toward $B800 (and back, when you are pop-ping the values out of the stack).
+
+### How the pixel data are included
+
+The NEX file is constructed by [`SAVENEX`](https://z00m128.github.io/sjasmplus/documentation.html#c_savenex) directive, which is capable to snapshot current state of the virtual device. So to have pixel data in 16ki "Bank 9" after loading the NEX file, we will include them into the virtual-device bank 9..11 (8ki pages 18, 19, .., 23) and let the `SAVENEX` dump them into the file.
+
+First the [`MMU` directive](z00m128.github.io/sjasmplus/documentation.html#po_mmu) is used to remap address region $E000..$FFFF at assembly-time (!) to 8ki page `18`. The 8ki page 18 is the beginning of the 16ki bank 9. There is also special flag of MMU directive "n" telling the assembler to map consecutive pages to the same address region whenever end of it is reached, wrapping around again and again. Then `ORG $E000` sets the machine code output to the beginning of this area.
+
+And finally full 48kiB of pixel data are included from the `SpecBong.tga` file (the offset `0x12 + 3*256` into file is calculated based on the internal structure of [TGA file](https://en.wikipedia.org/wiki/Truevision_TGA) - this will overflow the tiny 8ki region $E000..$FFFF multiple times, but the assembler will just wrap around back to address $E000 and map the following page (19, 20, ...), so the result is 48kiB of pixel data included in the virtual banks 9..11, ready to be snapshotted by `SAVENEX` directive (and ready to be displayed by Next after they are loaded by NEX file loader).
+
+If you will check the TGA image, you will notice it is upside-down picture of the background. The upside-down version is used, because the TGA file is designed with lines of image stored in the file from bottom to top. By using upside-down image the raw pixel data in TGA are then organized exactly how the Layer2 HW is displaying them (from top to bottom), and simple `INCBIN` is enough to prepare them, without further processing.
+
+After the pixel data the palette data are included (landing into "bank 12"), marking the position with label `BackGroundPalette`, which is used by the palette conversion code. This label lands at address $E000, and that's where the palette conversion code will map the bank 12 by using `nextreg $57`, matching the both by design.
+
+You can use `MMU` + `ORG` directives to position the machine code at the place where you want it to be at runtime - but in the extended Next 1.75MiB memory pages, produce the machine code (and data), and then at runtime set up the mapping in the same way, making the machine code appear at expected destination.
+
+### Creating the final NEX file
+
+After this the assembler virtual device contains all the data (code + stack area in "bank 2", background-image pixels in "banks 9..11" and 24bit palette data in "bank 12".
+
+The directive [`SAVENEX`](https://z00m128.github.io/sjasmplus/documentation.html#c_savenex) is then used to create the NEX file with these - it is not important what is the current memory mapping, the `SAVENEX` will reach for the data directly into the 1.75MiB memory block, ignoring current address-space mapping.
+
+The labels `start` and `initialStackTop` are used to tell the NEXLOAD loader where is the entry point, and where the stack pointer should be set. The `SAVENEX AUTO` directive is then letting the assembler scan full device memory for any non-zero value, and dump every such 16ki bank to the NEX file automatically (why 16ki banks are stored in the NEX file? That's by the design of NEX files themselves). Note if you want to include block of 16kiB zeroes in the NEX file, you must save such block explicitly by `SAVENEX BANK` directive, the `AUTO` will skip any bank which contains only zeroes.
+
+And that's all, by assembling the source you will obtain the NEX file, and by loading it in emulator or in Next computer, you will see the background image displayed in the converted palette. If you will enter the debugger at that moment, you will see the code is in infinite loop executing the `jr $` instruction, after all that setup code was quickly executed.
 
 ***
 
