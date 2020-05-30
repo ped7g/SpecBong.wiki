@@ -5,5 +5,6 @@ Please check [README.md](../blob/master/README.md) for basic info about this tut
 Chapters:
 
 * [[Prologue|Prologue]]
+* [[Kick off the project and display background image (Part 1)]]
 
 _more chapters will hopefully come over time :)_
