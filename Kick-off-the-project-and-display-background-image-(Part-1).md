@@ -86,4 +86,14 @@ And that's all, by assembling the source you will obtain the NEX file, and by lo
 
 ***
 
+How the video output of Next looks right after the init code sequence, before running the palette conversion loop (note the pixel data are already being displayed, but in the default palette):
+
+![SpecBong after init code](images/SpecBong_P1_afterInitCode.png)
+
+And final image being produced by Next after the palette data conversion code is executed and the infinite spin-loop of "doing nothing" starts:
+
+![SpecBong part 1 ran](images/SpecBong_P1_withPalette.png)
+
+***
+
 &dagger; the $57 NextReg affects runtime mapping, when the code is actually running in the machine. The assembler directives ORG, MMU, ... affect assembling-time mapping and memory position. When you switch target memory at assembly time, it does not in any way affect the runtime code and vice versa, the `nextreg $57,x` instruction does not affect assembly-time memory mapping (the region $C000..$FFFF remains mapped as "Bank 0" at assembly time even after this instruction was assembled, but the instruction is later executed at runtime in the machine, remapping page "x" into region $E000..$FFFF).
