@@ -6,5 +6,6 @@ Chapters:
 
 * [[Prologue|Prologue]]
 * [[Kick off the project and display background image (Part 1)]]
+* [[Adding sprite graphics and displaying it (Part 2)]]
 
 _more chapters will hopefully come over time :)_
