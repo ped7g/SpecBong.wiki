@@ -7,5 +7,6 @@ Chapters:
 * [[Prologue|Prologue]]
 * [[Kick off the project and display background image (Part 1)]]
 * [[Adding sprite graphics and displaying it (Part 2)]]
+* [[Turning infinite loop to game loop (Part 3)]]
 
 _more chapters will hopefully come over time :)_
