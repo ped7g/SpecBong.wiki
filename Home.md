@@ -10,5 +10,6 @@ Chapters:
 * [[Turning infinite loop to game loop (Part 3)]]
 * [[Slowing down a bit (Part 4)]]
 * [[Reading inputs (Part 5)]]
+* [[BSC aka Big Sprite Collider (Part 6)]]
 
 _more chapters will hopefully come over time :)_
