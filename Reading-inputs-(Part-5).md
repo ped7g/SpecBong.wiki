@@ -46,8 +46,8 @@ Once the movement coordinates are updated, the "fire" input is checked and if it
 
 With the subroutines ready to be used, the only thing left to do is to connect them into the game-loop to make the code active.
 
-After the sprite data are uploaded and snowballs "AI" run, the HW inputs are read with `call ReadInputDevices` and then processed by the `call Player1MoveByControls` and that's all (with addition of extra border-color change to measure the performance of the new subroutines - just to reveal they hardly eat one/two video-lines worth of CPU time with this simple logic).
+After the sprite data are uploaded and snowballs "AI" ran, the HW inputs are read with `call ReadInputDevices` and then processed by the `call Player1MoveByControls` and that's all (with addition of extra border-color change to measure the performance of the new subroutines - just to reveal they hardly eat one/two video-lines worth of CPU time with this simple logic).
 
-Building the NEX file and running it will allows to roam around the screen over the 256x192 pixel area and pressing fire to change the player's sprite pattern, so SpecBong has become interactive.
+Building the NEX file and running it will allow us to roam around the screen over the 256x192 pixel area and pressing fire to change the player's sprite pattern, so SpecBong has become interactive.
 
-Sadly after toying with it for a while, you may notice the "playability" of such game would probably not score well in any magazine review, so there's lot of work ahead of us to make this an actual game...
+Sadly after toying with it for a while, you may notice the "playability" of such game would probably not score well in any magazine review, so there's lot of work ahead of us to make this into an actual game...
