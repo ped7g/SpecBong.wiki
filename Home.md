@@ -13,5 +13,6 @@ Chapters:
 * [[BSC aka Big Sprite Collider (Part 6)]]
 * [[Hurling the snowballs (Part 7)]]
 * [[Jumping around (Part 8)]]
+* [[Climbing the ladders (Part 9)]]
 
 _more chapters will hopefully come over time :)_
