@@ -14,5 +14,6 @@ Chapters:
 * [[Hurling the snowballs (Part 7)]]
 * [[Jumping around (Part 8)]]
 * [[Climbing the ladders (Part 9)]]
+* [[User Interface (Part 10)]]
 
 _more chapters will hopefully come over time :)_
