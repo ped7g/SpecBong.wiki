@@ -71,4 +71,5 @@ Now if you will build the "Part 6" source code and run the NEX file, you can mov
 But you can also play the "avoid flying snowballs" game in the upper area of the screen. Probably still not worth of any interesting scores in gaming magazines, but you may feel some fun is already brewing there...
 
 ![running SpecBong part 6 screenshot](images/SpecBong_P6_collisions.png)
+
 (the player looks a bit sick if you feed him with snowballs)
