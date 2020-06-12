@@ -16,5 +16,4 @@ Chapters:
 * [[Climbing the ladders (Part 9)]]
 * [[User Interface (Part 10)]]
 * [[Scoring the skill (Part 11)]]
-
-_more chapters will hopefully come over time :)_
+* [[The game (Part 12)]]
