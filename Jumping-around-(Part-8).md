@@ -8,7 +8,7 @@ With hindsight of having the code already done (for the purpose of the example) 
 
 We will reuse the `GetPlatformPosUnder` routine used by snowballs to figure out if the player is standing at floor or falling down, the left/right movement itself will be actually really close to the free-roam version of code and we have to figure out and implement the whole mechanics of jumping and falling.
 
-The jumps (and free-falling) in this game don't allow for any movement adjustments once the player is airborne, although the player can jump background without the need to first face in the correct direction (we will even keep him facing backward for fun when jumping backwards). And any free fall from bigger height will be deadly in the final game, so we will already build in detection of long free fall (debug-displaying it as "freeze" of player for short time).
+The jumps (and free-falling) in this game don't allow for any movement adjustments once the player is airborne, although the player can jump backward without the need to first face in the correct direction (we will even keep him facing backward for fun in such case). And any free fall from bigger height will be deadly in the final game, so we will already build in detection of long free fall (debug-displaying it as "freeze" of player for short time).
 
 The player will respect play-field boundaries by simply clamping his position to the edge of designed area (if you know well the original arcade used as inspiration for this game, you may know the player will in certain situations rather bounce-back from the edge, but I decided to simplify this part of code to just clamp the position to the edge).
 
